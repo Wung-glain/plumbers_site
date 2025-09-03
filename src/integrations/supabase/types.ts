@@ -7,14 +7,137 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instanciate createClient with right options
+  // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "12.2.12 (cd3cf9e)"
+    PostgrestVersion: "13.0.4"
   }
   public: {
     Tables: {
-      [_ in never]: never
+      alerts: {
+        Row: {
+          id: number
+          intrusion_id: number | null
+          is_resolved: boolean | null
+          message: string
+          timestamp: string | null
+        }
+        Insert: {
+          id?: number
+          intrusion_id?: number | null
+          is_resolved?: boolean | null
+          message: string
+          timestamp?: string | null
+        }
+        Update: {
+          id?: number
+          intrusion_id?: number | null
+          is_resolved?: boolean | null
+          message?: string
+          timestamp?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alerts_intrusion_id_fkey"
+            columns: ["intrusion_id"]
+            isOneToOne: false
+            referencedRelation: "intrusions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      devices: {
+        Row: {
+          hostname: string | null
+          id: number
+          ip_address: string
+          last_seen: string | null
+          mac_address: string | null
+          status: string | null
+        }
+        Insert: {
+          hostname?: string | null
+          id?: number
+          ip_address: string
+          last_seen?: string | null
+          mac_address?: string | null
+          status?: string | null
+        }
+        Update: {
+          hostname?: string | null
+          id?: number
+          ip_address?: string
+          last_seen?: string | null
+          mac_address?: string | null
+          status?: string | null
+        }
+        Relationships: []
+      }
+      intrusions: {
+        Row: {
+          details: string | null
+          device_id: number | null
+          id: number
+          severity: string
+          timestamp: string | null
+          type: string
+        }
+        Insert: {
+          details?: string | null
+          device_id?: number | null
+          id?: number
+          severity: string
+          timestamp?: string | null
+          type: string
+        }
+        Update: {
+          details?: string | null
+          device_id?: number | null
+          id?: number
+          severity?: string
+          timestamp?: string | null
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "intrusions_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "devices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string | null
+          id: string
+          role: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name?: string | null
+          id?: string
+          role?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string | null
+          id?: string
+          role?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
