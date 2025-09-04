@@ -29,7 +29,7 @@ export const Navbar = () => {
               </a>
             </div>
             <div className="flex items-center space-x-4">
-              <span>Emergency Service Available 24/7</span>
+              <span>Walk-ins Welcome • Open 7 Days</span>
               <a 
                 href="https://wa.me/1234567890" 
                 target="_blank" 
@@ -48,7 +48,7 @@ export const Navbar = () => {
       <nav className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <Link to="/" className="text-2xl font-bold text-primary">
-            AquaFix Pro
+            Bella Beauty
           </Link>
 
           {/* Desktop menu */}
@@ -69,7 +69,7 @@ export const Navbar = () => {
                 <a href="tel:+1234567890">Call Now</a>
               </Button>
               <Button variant="outline" asChild>
-                <Link to="/contact">Get Quote</Link>
+                <Link to="/contact">Book Appointment</Link>
               </Button>
             </div>
           </div>
@@ -104,7 +104,7 @@ export const Navbar = () => {
                   <a href="tel:+1234567890">Call Now</a>
                 </Button>
                 <Button variant="outline" asChild>
-                  <Link to="/contact">Get Quote</Link>
+                  <Link to="/contact">Book Appointment</Link>
                 </Button>
               </div>
             </div>

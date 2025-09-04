@@ -1,7 +1,7 @@
-import { PlumbingHome } from "./PlumbingHome";
+import { SalonHome } from "./SalonHome";
 
 const Index = () => {
-  return <PlumbingHome />;
+  return <SalonHome />;
 };
 
 export default Index;
